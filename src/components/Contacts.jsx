@@ -3,32 +3,23 @@ import { ContactContext } from "../context/ContactProvider";
 import Contact from "./Contact";
 import "./contacts.css";
 function Contacts() {
-  const {
-    contact,
-    setContact,
-    contacts,
-    setContacts,
-    editMode,
-    setEditMode,
-    selectedContacts,
-    setSelectedContacts,
-  } = useContext(ContactContext);
-  const [state, dispatch] = useReducer(contactReducer, initialState);
+  const { state, dispatch } = useContext(ContactContext);
+  const { contacts, editMode, selectedContacts } = state;
   const [searchTerm, setSearchTerm] = useState("");
   const filteredContacts = contacts.filter(
-    (contact) =>
-      contact.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      contact.email.toLowerCase().includes(searchTerm.toLowerCase())
+    (c) =>
+      c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      c.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
   const searchHandler = (e) => {
     setSearchTerm(e.target.value);
   };
   const bulkDeleteHandler = () => {
     const newContacts = contacts.filter(
-      (contact) => !selectedContacts.includes(contact.id)
+      (c) => !selectedContacts.includes(c.id)
     );
-    setContacts(newContacts);
-    setSelectedContacts([]);
+    dispatch({ type: "SET_CONTACTS", payload: newContacts });
+    dispatch({ type: "CLEAR_SELECTED" });
   };
 
   return (
@@ -45,8 +36,8 @@ function Contacts() {
           <button className="bulk-delete-btn" onClick={bulkDeleteHandler}>
             Delete Selected 🗑️
           </button>
-          {filteredContacts.map((contact) => (
-            <Contact key={contact.id} contact={contact} />
+          {filteredContacts.map((c) => (
+            <Contact key={c.id} contact={c} />
           ))}
         </>
       ) : (

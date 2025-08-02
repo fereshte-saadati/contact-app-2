@@ -1,27 +1,24 @@
-import { createContext, useState } from "react";
+import { createContext, useReducer } from "react";
+import { contactReducer } from "./contactReducer";
 export const ContactContext = createContext();
 function ContactProvider({ children }) {
-  const [contact, setContact] = useState({
-    id: "",
-    name: "",
-    email: "",
-    phone: "",
-    job: "",
-  });
-  const [contacts, setContacts] = useState([]);
-  const [editMode, setEditMode] = useState(false);
-  const [selectedContacts, setSelectedContacts] = useState([]);
+  const initialState = {
+    contact: {
+      id: "",
+      name: "",
+      email: "",
+      phone: "",
+      job: "",
+    },
+    contacts: [],
+    editMode: false,
+    selectedContacts: [],
+  };
+  const [state,dispatch]=useReducer(contactReducer,initialState);
   return (
     <ContactContext.Provider
       value={{
-        contact,
-        setContact,
-        contacts,
-        setContacts,
-        editMode,
-        setEditMode,
-        selectedContacts,
-        setSelectedContacts,
+        state,dispatch
       }}
     >
       {children}

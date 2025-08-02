@@ -3,24 +3,15 @@ import { ContactContext } from "../context/ContactProvider.jsx";
 
 import Modal from "./Modal";
 
-function Contact({contact}) {
-  const {
-    setContact,
-    contacts,
-    setContacts,
-    editMode,
-    setEditMode,
-    selectedContacts,
-    setSelectedContacts,
-  } = useContext(ContactContext);
+function Contact({ contact }) {
+  const { state, dispatch } = useContext(ContactContext);
+  const { contacts, editMode, selectedContacts } = state;
   const deleteHandler = (id) => {
     const newContacts = contacts.filter((contact) => contact.id !== id);
-    setContacts(newContacts);
+    dispatch({ type: "SET_CONTACTS", payload: newContacts });
   };
   const editHandler = (id) => {
-    setEditMode(true);
-    const selectedContact = contacts.filter((contact) => contact.id === id);
-    setContact(...selectedContact);
+    dispatch({ type: "SET_EDIT_MODE", payload: id });
   };
   const [isModalShow, setIsModalShow] = useState(false);
   const showModalHandler = (action) => {
@@ -30,11 +21,7 @@ function Contact({contact}) {
     action === "close" && setIsModalShow(false);
   };
   const selectHandler = (id) => {
-    setSelectedContacts((selectedContacts) =>
-      selectedContacts.includes(id)
-        ? selectedContacts.filter((item) => item !== id)
-        : [...selectedContacts, id]
-    );
+    dispatch({ type: "TOGGLE_SELECTED", payload: id });
   };
   return (
     <>

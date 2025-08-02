@@ -3,8 +3,8 @@ import { ContactContext } from "../context/ContactProvider";
 import { v4 } from "uuid";
 import styles from "./form.module.css";
 function Form() {
-  const { contact, setContact, setContacts, editMode, setEditMode } =
-    useContext(ContactContext);
+  const { state, dispatch } = useContext(ContactContext);
+  const { contact, editMode } = state;
   const [errorType, setErrorType] = useState({
     name: "",
     phone: "",
@@ -58,25 +58,19 @@ function Form() {
     const isValidEmail = formValidationHandler("email");
     if (!isValidName || !isValidphone || !isValidEmail) return;
     if (editMode) {
-      setContacts((contacts) =>
-        contacts.map((row) => (row.id === contact.id ? contact : row))
-      );
-      setEditMode(false);
+      dispatch({ type: "EDIT_CONTACT", payload: contact });
     } else {
       const newContact = { ...contact, id: v4() };
-      setContacts((contacts) => [...contacts, newContact]);
+      dispatch({ type: "ADD_CONTACT", payload: newContact });
     }
-    setContact({
-      name: "",
-      email: "",
-      phone: "",
-      job: "",
-    });
   };
   const changeHandler = (e) => {
     const inputName = e.target.name;
     const inputValue = e.target.value;
-    setContact((contact) => ({ ...contact, [inputName]: inputValue }));
+    dispatch({
+      type: "CHANGE_INPUT",
+      payload: { name: inputName, value: inputValue },
+    });
   };
   const inputs = [
     { name: "name", placeholder: "Name", value: contact.name },
