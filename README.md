@@ -1,12 +1,36 @@
-# React + Vite
+# 📇 Contact App – Week 16 Assignment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple contact management app built using **React Context API** and **useReducer** for state management.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## Expanding the ESLint configuration
+- Add, edit, and delete contacts
+- Bulk delete with multi-select
+- Search contacts by name or email
+- Global state handled via Context API + useReducer
+- No prop drilling
+- Real-time form validation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+
+- React
+- Context API
+- useReducer
+- CSS Modules
+- uuid
+
+---
+
+🧠 Architecture
+
+    ContactProvider wraps the entire app and manages global state.
+
+    All interactions with state are handled via dispatch() to a reducer.
+
+    No useState or prop-drilling in components.
+
+    Form uses onFocus and onKeyUp events to validate inputs live

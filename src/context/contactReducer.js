@@ -1,5 +1,3 @@
-import { act } from "react";
-
 export const contactReducer = (state, action) => {
   switch (action.type) {
     case "SET_CONTACTS":
